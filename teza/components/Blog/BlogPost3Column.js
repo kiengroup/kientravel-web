@@ -53,7 +53,7 @@ const BlogPost3Column = () => {
                         <li>
                           <i className="ri-price-tag-3-line"></i>{" "}
                           <Link href="#">
-                            {blog.attributes.categories.data[0].attributes.name}
+                            {blog.attributes?.categories.data[0]?.attributes.name}
                           </Link>
                         </li>
                       </ul>
