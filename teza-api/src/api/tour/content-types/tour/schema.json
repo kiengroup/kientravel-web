@@ -12,11 +12,6 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "TourMaster": {
-      "type": "relation",
-      "relation": "oneToOne",
-      "target": "api::tour-master.tour-master"
-    },
     "Price": {
       "type": "biginteger",
       "required": true
@@ -32,6 +27,12 @@
       "type": "biginteger",
       "required": true,
       "default": "0"
+    },
+    "TourMaster": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::tour-master.tour-master",
+      "inversedBy": "tours"
     }
   }
 }
