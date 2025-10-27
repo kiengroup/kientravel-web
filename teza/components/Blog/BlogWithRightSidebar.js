@@ -1,190 +1,69 @@
 import React from "react";
 import Link from "next/link";
 import BlogSidebar from "./BlogSidebar";
+import axios from "axios";
+import baseApiUrl from "@/utils/baseApiUrl";
 
 const BlogWithRightSidebar = () => {
+  const [blogs, setBlogs] = React.useState();
+  React.useEffect(() => {
+    const getBlogs = async () => {
+      const responseBlogs = await axios.get(`${baseApiUrl}/api/blogs?populate=*`);
+      setBlogs(responseBlogs.data);
+    };
+    getBlogs();
+  }, []);
   return (
     <>
       <div className="blog-area ptb-100">
         <div className="container">
           <div className="row">
             <div className="col-lg-8 col-md-12">
-              <div className="row justify-content-center">
-                <div className="col-lg-6 col-md-6">
-                  <div className="single-blog-card">
-                    <div className="blog-image">
-                      <Link href="/blog-details">
-                        <img src="/images/blog/blog-4.jpg" alt="image" />
-                      </Link>
-                    </div>
-                    <div className="blog-content with-padding">
-                      <span>
+              {blogs && (
+                <div className="row justify-content-center">
+                  {blogs.data.map((blog) => (
+                    <div className="col-lg-6 col-md-6">
+                      <div className="single-blog-card">
+                        <div className="blog-image">
+                          <Link href={`/blogs/${blog.attributes.slug}`}>
+                            <img
+                              src={blog.attributes.image.data.attributes.url}
+                              alt={
+                                blog.attributes.image.data.attributes
+                                  .alternativeText
+                              }
+                            />      </Link>
+                        </div>
+                        <div className="blog-content with-padding">
+                          {/* <span>
                         By <Link href="/author">Admin</Link>
-                      </span>
-                      <h3>
-                        <Link href="/blog-details">
-                          How Developers Are Taking The Guesswork Out Of
-                          Animation
-                        </Link>
-                      </h3>
-                      <ul className="entry-meta">
-                        <li>
-                          <i className="ri-calendar-line"></i> October 14, 2022
-                        </li>
-                        <li>
-                          <i className="ri-price-tag-3-line"></i>{" "}
-                          <Link href="/tags">Commercial</Link>
-                        </li>
-                      </ul>
+                      </span> */}
+                          <h3>
+                            <Link href={`/blogs/${blog.attributes.slug}`}>
+                              {blog.attributes.name}
+                            </Link>
+                          </h3>
+                          <ul className="entry-meta">
+                            <li>
+                              <i className="ri-calendar-line"></i>{" "}
+                              {blog.attributes.publishedAt}
+                            </li>
+                            {blog.attributes?.categories.data[0]?.attributes.name &&
+                              <li>
+                                <i className="ri-price-tag-3-line"></i>{" "}
+                                <Link href="#">
+                                  {blog.attributes?.categories.data[0]?.attributes.name}
+                                </Link>
+                              </li>
+                            }
+                          </ul>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </div>
+                  ))}
 
-                <div className="col-lg-6 col-md-6">
-                  <div className="single-blog-card">
-                    <div className="blog-image">
-                      <Link href="/blog-details">
-                        <img src="/images/blog/blog-5.jpg" alt="image" />
-                      </Link>
-                    </div>
-                    <div className="blog-content with-padding">
-                      <span>
-                        By <Link href="/author">Admin</Link>
-                      </span>
-                      <h3>
-                        <Link href="/blog-details">
-                          Tech Designer John Doe Latest Design Of 2022
-                        </Link>
-                      </h3>
-                      <ul className="entry-meta">
-                        <li>
-                          <i className="ri-calendar-line"></i> October 15, 2022
-                        </li>
-                        <li>
-                          <i className="ri-price-tag-3-line"></i>{" "}
-                          <Link href="/tags">Agency</Link>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
                 </div>
-
-                <div className="col-lg-6 col-md-6">
-                  <div className="single-blog-card">
-                    <div className="blog-image">
-                      <Link href="/blog-details">
-                        <img src="/images/blog/blog-6.jpg" alt="image" />
-                      </Link>
-                    </div>
-                    <div className="blog-content with-padding">
-                      <span>
-                        By <Link href="/author">Admin</Link>
-                      </span>
-                      <h3>
-                        <Link href="/blog-details">
-                          Listen To The Entire Library Of Design Better Books
-                        </Link>
-                      </h3>
-                      <ul className="entry-meta">
-                        <li>
-                          <i className="ri-calendar-line"></i> October 16, 2022
-                        </li>
-                        <li>
-                          <i className="ri-price-tag-3-line"></i>{" "}
-                          <Link href="/tags">Business</Link>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="col-lg-6 col-md-6">
-                  <div className="single-blog-card">
-                    <div className="blog-image">
-                      <Link href="/blog-details">
-                        <img src="/images/blog/blog-7.jpg" alt="image" />
-                      </Link>
-                    </div>
-                    <div className="blog-content with-padding">
-                      <span>
-                        By <Link href="/author">Admin</Link>
-                      </span>
-                      <h3>
-                        <Link href="/blog-details">
-                          15 Unheard Ways To Achieve Greater Walker
-                        </Link>
-                      </h3>
-                      <ul className="entry-meta">
-                        <li>
-                          <i className="ri-calendar-line"></i> October 16, 2022
-                        </li>
-                        <li>
-                          <i className="ri-price-tag-3-line"></i>{" "}
-                          <Link href="/tags">Consulting</Link>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="col-lg-6 col-md-6">
-                  <div className="single-blog-card">
-                    <div className="blog-image">
-                      <Link href="/blog-details">
-                        <img src="/images/blog/blog-8.jpg" alt="image" />
-                      </Link>
-                    </div>
-                    <div className="blog-content with-padding">
-                      <span>
-                        By <Link href="/author">Admin</Link>
-                      </span>
-                      <h3>
-                        <Link href="/blog-details">
-                          Facts About Business That Will Help You Success
-                        </Link>
-                      </h3>
-                      <ul className="entry-meta">
-                        <li>
-                          <i className="ri-calendar-line"></i> October 16, 2022
-                        </li>
-                        <li>
-                          <i className="ri-price-tag-3-line"></i>{" "}
-                          <Link href="/tags">Design</Link>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="col-lg-6 col-md-6">
-                  <div className="single-blog-card">
-                    <div className="blog-image">
-                      <Link href="/blog-details">
-                        <img src="/images/blog/blog-9.jpg" alt="image" />
-                      </Link>
-                    </div>
-                    <div className="blog-content with-padding">
-                      <span>
-                        By <Link href="/author">Admin</Link>
-                      </span>
-                      <h3>
-                        <Link href="/blog-details">
-                          An Incredibly Easy Method That Works For All
-                        </Link>
-                      </h3>
-                      <ul className="entry-meta">
-                        <li>
-                          <i className="ri-calendar-line"></i> October 16, 2022
-                        </li>
-                        <li>
-                          <i className="ri-price-tag-3-line"></i>{" "}
-                          <Link href="/tags">Marketing</Link>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              )}
 
               <div className="pagination-area">
                 <a href="#" className="prev page-numbers">

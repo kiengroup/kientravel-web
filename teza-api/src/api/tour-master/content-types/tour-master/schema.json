@@ -1,0 +1,68 @@
+{
+  "kind": "collectionType",
+  "collectionName": "tour_masters",
+  "info": {
+    "singularName": "tour-master",
+    "pluralName": "tour-masters",
+    "displayName": "TourMaster",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "Name": {
+      "type": "string",
+      "required": true,
+      "maxLength": 200
+    },
+    "Slug": {
+      "type": "uid",
+      "targetField": "Name"
+    },
+    "Type": {
+      "type": "enumeration",
+      "enum": [
+        "savings",
+        "standard",
+        "premium"
+      ],
+      "default": "standard",
+      "required": true
+    },
+    "HightLight": {
+      "type": "string",
+      "required": true,
+      "maxLength": 400
+    },
+    "DeparturePoint": {
+      "type": "string",
+      "required": true,
+      "maxLength": 100
+    },
+    "Destination": {
+      "type": "string",
+      "required": true,
+      "maxLength": 100
+    },
+    "Note": {
+      "type": "richtext"
+    },
+    "Media": {
+      "type": "media",
+      "multiple": true,
+      "required": true,
+      "allowedTypes": [
+        "images",
+        "videos"
+      ]
+    },
+    "Plan": {
+      "displayName": "Item",
+      "type": "component",
+      "repeatable": true,
+      "component": "plan.item"
+    }
+  }
+}

@@ -1,9 +1,9 @@
 'use strict';
 
 /**
- *  check controller
+ *  tour controller
  */
 
 const { createCoreController } = require('@strapi/strapi').factories;
 
-module.exports = createCoreController('api::check.check');
+module.exports = createCoreController('api::tour.tour');

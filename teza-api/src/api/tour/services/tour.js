@@ -1,9 +1,9 @@
 'use strict';
 
 /**
- * check service.
+ * tour service.
  */
 
 const { createCoreService } = require('@strapi/strapi').factories;
 
-module.exports = createCoreService('api::check.check');
+module.exports = createCoreService('api::tour.tour');

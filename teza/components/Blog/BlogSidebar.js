@@ -1,7 +1,20 @@
 import React from "react";
 import Link from "next/link";
+import axios from "axios";
+import baseApiUrl from "@/utils/baseApiUrl";
 
 const BlogSidebar = () => {
+  const [tags, setTags] = React.useState();
+  const [categories, setCategories] = React.useState();
+  React.useEffect(() => {
+    const getBlogs = async () => {
+      const responseTags = await axios.get(`${baseApiUrl}/api/tags?populate=*`);
+      setTags(responseTags.data);
+      const responseCategories = await axios.get(`${baseApiUrl}/api/categories?populate=*`);
+      setCategories(responseCategories.data);
+    };
+    getBlogs();
+  }, []);
   return (
     <>
       <aside className="widget-area">
@@ -18,7 +31,7 @@ const BlogSidebar = () => {
           </form>
         </div>
 
-        <div className="widget widget_posts_thumb">
+        {/* <div className="widget widget_posts_thumb">
           <h3 className="widget-title">Popular Posts</h3>
 
           <article className="item">
@@ -62,86 +75,39 @@ const BlogSidebar = () => {
               <span>October 14, 2022</span>
             </div>
           </article>
-        </div>
+        </div> */}
 
-        <div className="widget widget_explore_topics">
-          <h3 className="widget-title">Explore Topics</h3>
 
-          <ul className="topics-list">
-            <li>
-              <div className="d-flex justify-content-between align-items-center">
-                <Link href="/categories">
-                  <i className="ri-arrow-right-s-line"></i> Agency
-                </Link>
-                <span>
-                  <Link href="#">(08)</Link>
-                </span>
-              </div>
-            </li>
-            <li>
-              <div className="d-flex justify-content-between align-items-center">
-                <Link href="/categories">
-                  <i className="ri-arrow-right-s-line"></i> Business
-                </Link>
-                <span>
-                  <Link href="#">(12)</Link>
-                </span>
-              </div>
-            </li>
-            <li>
-              <div className="d-flex justify-content-between align-items-center">
-                <Link href="/categories">
-                  <i className="ri-arrow-right-s-line"></i> Consulting
-                </Link>
-                <span>
-                  <Link href="#">(03)</Link>
-                </span>
-              </div>
-            </li>
-            <li>
-              <div className="d-flex justify-content-between align-items-center">
-                <Link href="/categories">
-                  <i className="ri-arrow-right-s-line"></i> Creative Agency
-                </Link>
-                <span>
-                  <Link href="#">(26)</Link>
-                </span>
-              </div>
-            </li>
-            <li>
-              <div className="d-flex justify-content-between align-items-center">
-                <Link href="/categories">
-                  <i className="ri-arrow-right-s-line"></i> UI/UX Design
-                </Link>
-                <span>
-                  <Link href="#">(02)</Link>
-                </span>
-              </div>
-            </li>
-          </ul>
-        </div>
+        {categories &&
+          <div className="widget widget_explore_topics">
+            <h3 className="widget-title">Explore Category</h3>
+            <ul className="topics-list">
+              {categories.data.map((category) => (
+                <li key={category.id}>
+                  <div className="d-flex justify-content-between align-items-center">
+                    <Link href={`/tags`}>
+                      <i className="ri-arrow-right-s-line"></i> {category.attributes.name}
+                    </Link>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        }
 
-        <div className="widget widget_tag">
-          <h3 className="widget-title">Tag Clouds</h3>
+        {tags &&
+          <div className="widget widget_tag">
+            <h3 className="widget-title">Tag Clouds</h3>
 
-          <ul className="tag-list">
-            <li>
-              <Link href="/tags">Commercial</Link>
-            </li>
-            <li>
-              <Link href="/tags">Creative Agency</Link>
-            </li>
-            <li>
-              <Link href="/tags">Marketing</Link>
-            </li>
-            <li>
-              <Link href="/tags">Business</Link>
-            </li>
-            <li>
-              <Link href="/tags">Design</Link>
-            </li>
-          </ul>
-        </div>
+            <ul className="tag-list">
+              {tags.data.map((tag) => (
+                <li key={tag.id}>
+                  <Link href={`/tags`}>{tag.attributes.name}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        }
       </aside>
     </>
   );

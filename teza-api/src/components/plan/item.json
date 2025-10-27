@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_plan_items",
+  "info": {
+    "displayName": "Item"
+  },
+  "options": {},
+  "attributes": {
+    "Text": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "SubTitle": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "Content": {
+      "type": "richtext",
+      "required": true
+    }
+  }
+}

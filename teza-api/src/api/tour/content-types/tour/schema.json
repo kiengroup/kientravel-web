@@ -1,0 +1,37 @@
+{
+  "kind": "collectionType",
+  "collectionName": "tours",
+  "info": {
+    "singularName": "tour",
+    "pluralName": "tours",
+    "displayName": "Tour",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "TourMaster": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::tour-master.tour-master"
+    },
+    "Price": {
+      "type": "biginteger",
+      "required": true
+    },
+    "Date": {
+      "type": "datetime"
+    },
+    "TotalTickets": {
+      "type": "biginteger",
+      "required": true
+    },
+    "BookedTickets": {
+      "type": "biginteger",
+      "required": true,
+      "default": "0"
+    }
+  }
+}
