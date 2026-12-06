@@ -1,0 +1,182 @@
+:root {
+  --paper: #fbf9f5;
+  --page-gutter: max(5vw, calc((100vw - 1280px) / 2), 1.25rem);
+}
+.site-header {
+  position: relative;
+  height: 72px;
+  color: var(--navy);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding-inline: var(--page-gutter);
+}
+.nav-cta, .btn { border-radius: 999px; }
+.nav-cta { color: white; }
+.hero {
+  min-height: clamp(30rem, 46vw, 41rem);
+  height: auto;
+  color: var(--navy);
+  background: var(--paper);
+}
+.hero-bg {
+  inset: 0 0 0 36%;
+  background: url("assets/kientravel-hero.png") 80% center / cover no-repeat;
+  mask-image: linear-gradient(90deg, transparent, black 35%);
+  animation: none;
+}
+.hero-content {
+  margin: 0 0 0 var(--page-gutter);
+  width: min(46%, 38rem);
+  padding-block: 3rem;
+}
+.hero h1 { font-size: clamp(3rem, 5vw, 5.25rem); }
+.hero h1 em { font-style: italic; }
+.hero-copy { max-width: 27rem; color: #35465a; }
+.eyebrow { color: var(--navy); }
+.hero-actions .text-link { border-color: var(--red); }
+.section { padding: clamp(3rem, 6vw, 5rem) var(--page-gutter); }
+.discover-grid { gap: 1rem; }
+.discover-grid img.discover-photo, .tour-cover { display: block; width: 100%; object-fit: cover; }
+.discover-grid img.discover-photo { height: auto; }
+.tour-cover { height: 100%; }
+@media (min-width: 901px) {
+  .discover-grid, .journeys .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.discover-grid article, .tour-card, .guide-feature {
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 5px 18px #071b330c;
+}
+.discover-copy p:not(.kicker) { margin: .5rem 0 .75rem; }
+.discover-copy a { font-size: .875rem; }
+.journeys { background: var(--paper); color: var(--navy); padding: clamp(3rem, 6vw, 5rem) 0; }
+.journeys .section-head { padding-top: 0; padding-bottom: 1.25rem; }
+.section-head > p, .demo-note { color: #536174; }
+.filters, .cards { padding-inline: var(--page-gutter); }
+.filters button { color: var(--navy); border-color: #8794a2; }
+.tour-card { border: 1px solid var(--line); }
+.card-photo { height: auto; aspect-ratio: 16 / 9; }
+.card-body { padding: 1.25rem; }
+.demo-note { margin-inline: var(--page-gutter); }
+.itinerary {
+  background: linear-gradient(90deg, #071b33fa, #071b33ee 55%, #071b33b8), url("assets/kientravel-hero.png") center 62% / cover;
+}
+.guides, .contact { background: var(--paper); }
+.guide-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+.magazine-feature-link { display: block; }
+.magazine-feature-link > div { padding: clamp(1rem, 3vw, 2rem); }
+.magazine-teaser-link { display: grid; grid-template-columns: minmax(5.5rem, 32%) 1fr; gap: 1rem; align-items: center; }
+.magazine-teaser-link .guide-thumb { grid-row: auto; }
+.magazine-feature-link h3, .magazine-teaser-link h3 { margin: .25rem 0; font: 700 clamp(1.125rem, 2vw, 1.6rem)/1.35 "Noto Serif", Georgia, serif; }
+.magazine-feature-link span, .magazine-teaser-link span { color: var(--red); font-size: .875rem; font-weight: 800; }
+.magazine-feature-link:hover h3, .magazine-teaser-link:hover h3 { text-decoration: underline; }
+.guide-index-cta { margin-top: 2rem; text-align: center; }
+.guide-teasers article { padding: 1rem 0; }
+.guide-teasers summary {
+  display: grid;
+  grid-template-columns: minmax(5.5rem, 32%) 1fr;
+  column-gap: 1rem;
+  align-items: center;
+}
+.guide-thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: .5rem;
+  background: var(--navy2);
+  grid-row: span 2;
+}
+.guide-teasers summary span { margin-left: 0; }
+.guide-archive { margin-top: 2rem; text-align: center; }
+.guide-archive > summary { color: white; }
+.guide-archive > summary span {
+  color: inherit;
+  font-size: inherit;
+  margin: 0;
+}
+.guides .guide-archive .archive-hide,
+.guides .guide-archive[open] .archive-show { display: none; }
+.guides .guide-archive[open] .archive-hide { display: inline; }
+.guide-archive > .guide-more { text-align: left; margin-top: 1.5rem; }
+@media (max-width: 760px) {
+  .guide-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.process { background: var(--navy2); }
+.process h2 em { color: #ff7378; }
+.contact form { border-radius: 1rem; }
+.itinerary, .why, .process-inner { display: block; }
+.itinerary > div, .why-title, .process-copy, .contact-copy { text-align: center; }
+.itinerary > div > p, .process-copy > p, .contact-copy > p {
+  margin-inline: auto;
+}
+.itinerary ol, .process ol, .benefits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.itinerary li, .process li {
+  display: block;
+  padding: 1.25rem;
+  border: 1px solid #ffffff55;
+  border-radius: .75rem;
+  background: #071b3377;
+}
+.itinerary li { border-top: 3px solid #ff686d; }
+.process li b { color: #ff9396; }
+.process ol { gap: 0; border-top: 1px solid #ffffff55; }
+.process li { border: 0; border-radius: 0; background: transparent; }
+.process li + li { border-left: 1px solid #ffffff55; }
+.why .jp-stamp { display: none; }
+.benefits article {
+  display: block;
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: var(--paper);
+}
+.travel-faq h2 { text-align: center; }
+.faq-list { margin-inline: auto; }
+.contact { display: block; }
+.contact form { max-width: 46rem; margin: 2rem auto 0; }
+.contact-chips { justify-content: center; }
+@media (max-width: 900px) {
+  .menu-toggle span { background: var(--navy); }
+  .menu-toggle[aria-expanded="true"] span { background: white; }
+  .main-nav { color: white; }
+  .hero-actions { flex-wrap: wrap; gap: 1rem; }
+  .cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+}
+@media (max-width: 620px) {
+  .process ol { grid-template-columns: 1fr; }
+  .process li + li { border-left: 0; border-top: 1px solid #ffffff55; }
+  .hero { display: block; }
+  .hero-bg {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 16 / 9;
+    mask-image: none;
+    background-position: 75% center;
+  }
+  .hero-content { margin: 0; width: auto; padding: 1.75rem var(--page-gutter) 2.5rem; }
+  .hero h1 { font-size: clamp(2.7rem, 10vw, 3.5rem); margin-block: .75rem; }
+  .hero-actions { margin-top: 1.25rem; align-items: center; flex-direction: row; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal, .tour-card { transition: none; }
+}
+@media (max-width: 680px) {
+  .discover-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 84%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--page-gutter);
+    margin-inline: calc(-1 * var(--page-gutter));
+    padding: 0 var(--page-gutter) 1rem;
+  }
+  .discover-grid article { scroll-snap-align: start; }
+  .journeys .cards { grid-template-columns: minmax(0, 1fr); }
+}
