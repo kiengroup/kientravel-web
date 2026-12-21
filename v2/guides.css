@@ -1,0 +1,61 @@
+.guides { background: var(--cream); }
+.guides header { margin-bottom: 2.5rem; }
+.guides h2 { font-size: clamp(2.4rem, 4.6vw, 3.9rem); }
+.guide-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: start;
+}
+.guide-feature { background: white; }
+.guide-feature img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.guide-feature > div { padding: clamp(1rem, 3vw, 2rem); }
+.guide-list article { padding: 1rem 0; border-top: 1px solid var(--line); }
+.guide-list article:last-child { border-bottom: 1px solid var(--line); }
+.guides article .kicker { margin: 0 0 .35rem; }
+.guides summary { cursor: pointer; color: var(--navy); }
+.guides summary h3 { display: inline; font: 700 clamp(1.125rem, 2vw, 1.45rem)/1.4 "Noto Serif", serif; }
+.guides summary span { display: block; color: var(--red); font-size: .875rem; font-weight: 800; margin: .4rem 0 0 1rem; }
+.guides details[open] summary span { display: none; }
+.guides details p { margin: .8rem 0 0; }
+@media (max-width: 760px) {
+  .guide-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.guide-more {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 2rem clamp(1.5rem, 5vw, 4rem);
+  margin-top: 3rem;
+}
+.guide-more .guide-list > h3 {
+  font: 700 1.5rem/1.4 "Noto Serif", serif;
+  margin: 0 0 1rem;
+}
+.discover { background: #fff; }
+.discover h2, .itinerary h2, .travel-faq h2 { font-size: clamp(2.25rem, 4.4vw, 3.75rem); }
+.discover-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.discover-grid article { border: 1px solid var(--line); }
+.discover-photo { aspect-ratio: 3 / 2; background: var(--navy2) center / cover; }
+.discover-photo.fuji { background-image: url("assets/kientravel-hero.png"); background-position: 72% center; }
+.discover-photo.autumn { background-image: url("https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=900&q=80"); }
+.discover-photo.coast { background-image: url("https://images.unsplash.com/photo-1524413840807-0c3cb6fa808d?auto=format&fit=crop&w=900&q=80"); }
+.discover-copy { padding: 1.5rem; }
+.discover-copy h3 { margin: 0; font: 700 1.6rem "Noto Serif", serif; }
+.discover-copy a { color: var(--red); font-weight: 800; text-decoration: underline; }
+.itinerary { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; background: var(--navy); color: white; }
+.itinerary .kicker, .itinerary h2 em { color: #ff686d; }
+.itinerary ol { list-style: none; padding: 0; margin: 0; }
+.itinerary li { border-left: 2px solid #ff686d; padding: 0 0 1.2rem 1.25rem; }
+.itinerary li p { margin: .25rem 0 0; color: #dce4ed; }
+.travel-faq { background: white; }
+.faq-list { max-width: 55rem; }
+.faq-list details { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+.faq-list summary { font-weight: 800; cursor: pointer; }
+.faq-list p { margin-bottom: 0; }
+.guides article:target { outline: 2px solid var(--red); outline-offset: 5px; scroll-margin-top: 1rem; }
+@media (max-width: 760px) { .itinerary { grid-template-columns: 1fr; } }
