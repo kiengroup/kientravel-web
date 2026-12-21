@@ -11,15 +11,16 @@
 }
 .gallery-filters button[aria-pressed="true"] { background: var(--red); color: white; border-color: var(--red); }
 .gallery-status { font-size: .875rem; }
-.gallery-group { margin-top: 2rem; }
-.gallery-group h3 { font: 700 1.5rem Georgia, serif; }
 .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+@media (min-width: 901px) {
+  .gallery-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 .photo-gallery figure { margin: 0; }
 .gallery-grid button { border: 0; padding: 0; width: 100%; background: transparent; cursor: zoom-in; display: block; }
 .gallery-grid img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: .75rem; }
 .photo-gallery figcaption { margin-top: .45rem; }
 .gallery-dialog { max-width: min(92vw, 48rem); max-height: 92vh; border: 0; border-radius: 1rem; padding: 1rem; }
-.gallery-dialog::backdrop { background: #071b33dc; }
+.gallery-dialog::backdrop { background: #103f42dc; }
 .gallery-dialog form { text-align: right; margin-bottom: .75rem; }
 .gallery-dialog img { display: block; width: min(75vw, 35rem); max-height: 64vh; object-fit: contain; }
 @media (max-width: 620px) {

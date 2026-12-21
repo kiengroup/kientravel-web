@@ -48,9 +48,9 @@
 .discover-copy h3 { margin: 0; font: 700 1.6rem "Noto Serif", serif; }
 .discover-copy a { color: var(--red); font-weight: 800; text-decoration: underline; }
 .itinerary { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; background: var(--navy); color: white; }
-.itinerary .kicker, .itinerary h2 em { color: #ff686d; }
+.itinerary .kicker, .itinerary h2 em { color: #007e78; }
 .itinerary ol { list-style: none; padding: 0; margin: 0; }
-.itinerary li { border-left: 2px solid #ff686d; padding: 0 0 1.2rem 1.25rem; }
+.itinerary li { border-left: 2px solid #007e78; padding: 0 0 1.2rem 1.25rem; }
 .itinerary li p { margin: .25rem 0 0; color: #dce4ed; }
 .travel-faq { background: white; }
 .faq-list { max-width: 55rem; }

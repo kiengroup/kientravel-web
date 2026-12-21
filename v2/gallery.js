@@ -1,6 +1,5 @@
 const gallery = document.querySelector('.photo-gallery');
 const filters = [...gallery.querySelectorAll('[data-theme]')];
-const groups = [...gallery.querySelectorAll('.gallery-group')];
 const photos = [...gallery.querySelectorAll('[data-themes]')];
 const photoViewer = gallery.querySelector('dialog');
 
@@ -13,10 +12,7 @@ for (const filter of filters) {
     for (const photo of photos) {
       photo.hidden = Boolean(theme) && !photo.dataset.themes.split('|').includes(theme);
     }
-    for (const group of groups) {
-      group.hidden = !group.querySelector('[data-themes]:not([hidden])');
-    }
-    gallery.querySelector('.gallery-status').textContent = `${photos.filter(photo => !photo.hidden).length} ảnh`;
+    gallery.querySelector('.gallery-status').textContent = `${photos.filter(photo => !photo.hidden).length} imágenes`;
   });
 }
 
