@@ -272,7 +272,7 @@
 .itinerary li { border-top: 3px solid #007e78; }
 .process li b { color: #007e78; }
 .process ol { gap: 0; border-top: 1px solid #ffffff55; }
-.process li { border: 0; border-radius: 0; background: transparent; }
+.process li { border: 0; border-radius: 0; background: transparent !important; }
 .process li + li { border-left: 1px solid #ffffff55; }
 .why .jp-stamp { display: none; }
 .benefits article {
@@ -489,4 +489,64 @@ footer a:focus-visible { outline-color: #a0f2e4; }
   }
   .journeys .tour-card { scroll-snap-align: start; }
   .journeys .tour-card:hover { transform: none; }
+}
+
+:root { --torii-accent: #a64438; }
+.trust-strip { background: #edf8f6; border-block-end: 1px solid #d6eae7; padding: 1.1rem var(--page-gutter); }
+.trust-strip ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem 1.5rem; list-style: none; margin: 0; padding: 0; }
+.trust-strip li { border-inline-start: 2px solid var(--torii-accent); padding-inline-start: .8rem; }
+.trust-strip :is(strong, span) { display: block; }
+.trust-strip strong { color: var(--navy); }
+.trust-strip span { color: #435958; font-size: .875rem; }
+
+.process { position: relative; isolation: isolate; }
+.process::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("assets/testimonial-washi.png") right bottom / 34rem auto repeat;
+  opacity: .08;
+  pointer-events: none;
+}
+.process-inner { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(1.5rem, 6vw, 5rem); align-items: center; }
+.process-copy > :is(h2, p) { text-align: start; margin-inline: 0; }
+.process-copy > .btn-outline { margin-inline: 0; }
+.process ol { display: grid; grid-template-columns: 1fr; margin: 0; border: 0; }
+.process li, .process li + li {
+  display: grid;
+  grid-template-columns: 3.6rem 1fr;
+  gap: .9rem;
+  align-items: baseline;
+  margin-inline-start: .35rem;
+  padding: 1rem 0 1rem 1.25rem;
+  border: 0;
+  border-inline-start: 1px solid var(--line);
+  position: relative;
+}
+.process li::before { content: ""; position: absolute; inset-inline-start: -.27rem; top: 2rem; width: .5rem; height: .5rem; border-radius: 50%; background: var(--torii-accent); }
+.process li b { font: 700 clamp(1.9rem, 4.5vw, 2.65rem)/1 "Noto Serif", Georgia, serif; color: var(--red); letter-spacing: -.04em; }
+.process li p { margin-bottom: 0; }
+
+#why { position: relative; isolation: isolate; background: #fff; }
+#why::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("assets/testimonial-washi.png") right bottom / 34rem auto repeat; opacity: .07; }
+#why .benefits article { position: relative; isolation: isolate; overflow: hidden; background: #ffffffc9; }
+#why .benefits article > span { position: absolute; inset: auto .7rem .1rem auto; z-index: -1; font-size: clamp(3.5rem, 7vw, 6rem); line-height: 1; color: var(--red); opacity: .08; }
+.faq-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, .85fr); align-items: start; gap: clamp(1.2rem, 4vw, 3rem); }
+.faq-layout .faq-list { width: 100%; margin: 0; }
+.faq-help { border: 1px solid #bfded9; border-radius: 1rem; padding: clamp(1rem, 3vw, 1.65rem); background: #edf8f6; text-align: start; }
+.faq-help h3 { margin: 0; font-family: "Noto Serif", Georgia, serif; }
+.faq-help .btn { min-height: 44px; padding: .55rem 1.1rem; }
+.faq-help .faq-phone { margin: .65rem 0 0; color: var(--navy); font-weight: 700; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.gallery-grid button, .discover-grid article, .magazine-teaser-link) { overflow: hidden; }
+  :is(.gallery-grid img, .discover-grid .discover-photo, .magazine-teaser-link .guide-thumb) { transition: transform .35s ease; }
+  :is(.gallery-grid button:hover img, .discover-grid article:hover .discover-photo, .magazine-teaser-link:hover .guide-thumb) { transform: scale(1.035); }
+  :is(.discover-copy a, .service-link, .guide-more-link) { background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat; transition: background-size .25s ease; }
+  :is(.discover-copy a, .service-link, .guide-more-link):hover { background-size: 100% 1px; text-decoration: none; }
+}
+@media (max-width: 760px) {
+  .process-inner, .faq-layout { grid-template-columns: minmax(0, 1fr); }
+  .trust-strip ul { grid-template-columns: minmax(0, 1fr); }
 }
