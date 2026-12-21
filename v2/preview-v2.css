@@ -29,6 +29,11 @@
 .journeys .cards { gap: 1rem; }
 .tour-card { border-radius: .65rem; }
 .card-body h3 { margin-bottom: .7rem; }
+.tour-duration, .tour-view { display: none; }
+.tour-preview { width: min(90vw, 30rem); border: 0; border-radius: .75rem; padding: 1.5rem; color: var(--navy); }
+.tour-preview::backdrop { background: #071b33bb; }
+.tour-preview form { text-align: right; }
+.tour-preview button, .tour-view { border: 1px solid var(--red); border-radius: 999px; padding: .35rem .85rem; background: white; color: var(--red); cursor: pointer; font-weight: 800; }
 @media (max-width: 680px) {
   .hero { min-height: 23rem; }
   .hero-bg { background-position: 66% center; }
@@ -39,4 +44,10 @@
   .journeys .card-body { padding: .85rem 1rem; }
   .journeys .card-body > p { margin: 0; }
   .journeys .card-body > div { padding-top: .5rem; }
+  .journeys .card-photo > span, .journeys .tour-price, .journeys .tour-card-actions > a { display: none; }
+  .journeys .card-body { display: flex; flex-direction: column; }
+  .journeys .card-body h3 { order: -1; margin: 0 0 .25rem; font-size: 1.2rem; }
+  .journeys .card-body > p { font-size: .875rem; text-transform: none; letter-spacing: normal; }
+  .journeys .tour-card-actions { margin-top: .55rem; }
+  .tour-duration, .tour-view { display: inline-block; }
 }
