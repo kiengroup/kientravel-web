@@ -10,7 +10,7 @@ const currentTraveler = () => Math.min(travelerSlides.length - 1,
 function showTravelerPosition() {
   const current = currentTraveler();
   const lang = document.documentElement.lang;
-  const separator = { vi: ' trên ', ja: ' / ', es: ' de ' }[lang] || ' / ';
+  const separator = { vi: ' trên ', ja: ' / ', es: ' de ', en: ' of ' }[lang] || ' / ';
   travelerPosition.textContent = (current + 1) + separator + travelerSlides.length;
 }
 
